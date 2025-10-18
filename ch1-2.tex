@@ -1,0 +1,813 @@
+%!TEX program = xelatex
+\documentclass[cn,hazy,blue,14pt,normal]{elegantnote}
+\title{电动力学笔记}
+
+\author{郑元昊}
+\institute{复旦大学物理系}
+\date{\zhtoday}
+
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+\numberwithin{equation}{subsection}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\uvec}[1]{\mathbf{\hat{#1}}}
+\newcommand{\tensor}[1]{\overleftrightarrow{\vec{#1}}}
+\newcommand{\de}[2]{\frac{\mathrm d#1}{\mathrm d#2}}
+\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\aver}[1]{\left\langle #1 \right\rangle}
+\newcommand{\norm}[1]{\left\Vert #1 \right\Vert}
+\newcommand{\vecr}{\vec r}
+\newcommand{\veca}{\vec a}
+\newcommand{\vecb}{\vec b}
+\newcommand{\vecc}{\vec c}
+\newcommand{\vecp}{\vec p}
+\newcommand{\vecv}{\vec v}
+\newcommand{\uvecr}{\uvec r}
+\renewcommand{\d}{\mathrm d}
+
+
+\begin{document}
+
+\maketitle
+\section{数学准备}
+\subsection{矢量与张量}
+\begin{theorem}[矢量三重积]
+    \begin{equation}
+        \vec A\cdot(\vec B\times\vec C)=\vec B\cdot(\vec C\times\vec A)=\vec C\cdot(\vec A\times\vec B)
+    \end{equation}
+    \begin{align}
+        \vec A\times(\vec B\times\vec C)&=\vec B(\vec A\cdot\vec C)-\vec C(\vec A\cdot\vec B)\\
+        &=\vec B\vec A\cdot\vec C-\vec B\cdot\vec A\vec C
+    \end{align}
+    \begin{align}
+        (\vec A\vec B-\vec B\vec A)\cdot\vec C=\vec C\times(\vec A\times\vec B)
+    \end{align}
+\end{theorem}
+\begin{definition}[$\nabla_A$]
+    \begin{equation}
+        \nabla_A \vec A\vec B\equiv(\nabla \vec A)\vec B
+    \end{equation}
+\end{definition}
+\begin{theorem}[莱布尼茨律1]
+    \begin{align}
+        & \nabla(fg)=f\nabla g+g\nabla f\\
+        & \nabla(f\vec A)=f\nabla\vec A+\vec A\cdot(\nabla f)\\
+        & \nabla\cdot(\vec A\times\vec B)=\vec B\cdot(\nabla\times\vec A)-\vec A\cdot(\nabla\times\vec B)\label{ch1eq1}  \\
+        & \nabla\times(f\vec A)=f\nabla\times\vec A-\vec A\times\nabla f
+    \end{align}
+\end{theorem}
+\begin{definition}[Hodge star*]
+    % \begin{equation}
+    %     *(\vec A\vec B-\vec B\vec A)=\vec A\times\vec B
+    % \end{equation}
+    % \begin{equation}
+    %     \Rightarrow*(\vec A\vec B-\vec B\vec A)\cdot\vec C=\vec A\vec B\cdot\vec V-\vec B\vec A\cdot\vec V=(\vec A\times\vec B)\cdot\vec C
+    % \end{equation}
+    \begin{equation}
+        *(\nabla\times\vec A)=\nabla_A\vec A-\vec A\nabla_A
+    \end{equation}
+    \begin{equation}
+        \Rightarrow*(\nabla\times\vec A)\cdot\vec B=\nabla\vec A\cdot\vec B-\vec B\cdot\nabla\vec A=\vec B\times(\nabla\times\vec A)
+    \end{equation}
+\end{definition}
+\begin{theorem}[莱布尼茨律2]
+    \begin{align}    
+        & \nabla(\vec A\cdot\vec B)=\vec A\times(\nabla\times\vec B)+\vec B\times(\nabla\times\vec A)+(\vec A\cdot\nabla)\vec B+(\vec B\cdot\nabla)\vec A\\
+        & \nabla\times(\vec A\times\vec B)=\vec A(\nabla\cdot\vec B)+(\vec B\cdot\nabla)\vec A-\vec B(\nabla\cdot\vec A)-(\vec A\cdot\nabla)\vec B
+    \end{align}
+\end{theorem}
+\begin{theorem}[二阶导]
+    \begin{equation}
+        \nabla\cdot(\nabla\times\vec A)=0
+    \end{equation}
+    \begin{equation}
+        \nabla\times(\nabla f)=0\label{ch1eq2}
+    \end{equation}
+    \begin{equation}
+        \nabla\times(\nabla\times\vec A)=\nabla(\nabla\cdot\vec A)-\nabla^2\vec A
+    \end{equation}
+\end{theorem}
+\begin{definition}[张量符号约定]
+    \begin{align}
+        &(\vec A\cdot\vec B)_{ij}\equiv A_iB_j\\
+        &(\tensor T\cdot\vec A)_i\equiv T_{ij} A^j\\
+        &(\tensor T\cdot\tensor A)_{i}^{~~j}\equiv T_{ik} A^{kj}\\
+        &\tensor T:\tensor G\equiv \mathrm{Tr}(\tensor T\cdot\tensor A)=T_{ij}G^{ji}
+    \end{align}
+\end{definition}
+
+\subsection{梯度、散度、旋度}
+\begin{definition}[拉梅系数]
+    取正交曲线坐标系$(\mu_1,\mu_2,\mu_3)$，沿着坐标$\mu_i$走$\mathrm d\mu_i$后$\mathrm d\vec r$的长度$g_i$即拉梅系数
+    \begin{equation}
+        \mathrm d\vec r=\sum_i g_i\mathrm d\mu_i\uvec e_i
+    \end{equation}
+\end{definition}
+\begin{definition}[g]
+    \begin{equation}
+        g=g_1g_2g_3
+    \end{equation}
+\end{definition}
+换句话来说，其实拉梅系数$g_i$即在基底$\mathrm d\mu_i$下度规张量的对角项$g_{ii}$(由于是正交曲线坐标系，所以一定$g_{ij}$一定是对角的)
+\begin{definition}[梯度]
+    梯度$\nabla f$满足:
+\begin{equation}
+    \int \nabla f\cdot\mathrm d\vec r=\int \mathrm df
+\end{equation}
+\end{definition}
+由定义可得
+\begin{equation}
+    \nabla f\cdot\mathrm d\vec r\equiv\mathrm df=\sum_i \pa{f}{\mu_i}\mathrm d\mu_i
+\end{equation}
+
+于是
+\begin{equation}
+    \nabla f=\sum_i\frac1{g_i}\pa{f}{\mu_i}\uvec e_i
+\end{equation}
+
+于是有推论
+\begin{equation}
+    \nabla \mu_i=\frac{\uvec e_i}{g_i}
+\end{equation}
+\begin{definition}[散度]
+    散度$\nabla\cdot\vec A$满足:
+    \begin{equation}
+        \lim_{V\rightarrow0} \int_V \nabla\cdot\vec A\mathrm d\tau=\lim_{V\rightarrow0} \oint_{\partial V} \vec A\cdot\mathrm d\vec S
+    \end{equation}
+\end{definition}
+由于从\eqref{ch1eq1}有推论: $\nabla\cdot(\nabla f\times\nabla g)=0$, 于是有:
+\begin{equation}
+    \nabla\cdot(\nabla \mu_i\times\nabla \mu_j)=\nabla\cdot(\frac{\uvec e_i\times\uvec e_j}{g_ig_j})=\epsilon_{ijk}\nabla\cdot(\frac{\uvec e_k}{g_ig_j})=0
+\end{equation}
+
+即:
+\begin{equation}
+    \nabla\cdot(\frac{\uvec e_k}{g_ig_j})=0
+\end{equation}
+
+于是我们有:
+\begin{align}
+    \nabla\cdot(A_i\uvec e_i)=\nabla\cdot(A_i g_jg_k\frac{\uvec e_i}{g_jg_k})&=\nabla(A_i g_jg_k)\cdot\frac{\uvec e_i}{g_jg_k}\\
+    &=\frac1{g_{1}g_{2}g_{3}}\sum_i\pa{}{\mu_i}(g_jg_kA_i)
+\end{align}
+
+即
+\begin{equation}
+    \nabla\cdot\vec A=\frac1g\sum_i\pa{}{\mu_i}(g_jg_kA_i)
+\end{equation}
+
+\begin{definition}[旋度]
+    旋度$\nabla\times\vec A$满足:
+    \begin{equation}
+        \lim_{S\rightarrow0} \int_S (\nabla\times\vec A) \cdot\mathrm d\vec S=\lim_{S\rightarrow0} \oint_{\partial S} \vec A\cdot\mathrm d\vec r
+    \end{equation}
+\end{definition}
+由于\eqref{ch1eq2}我们有
+\begin{equation}
+    \nabla\times(\nabla\mu_i)=\nabla\times(\frac{\uvec e_i}{g_i})=0
+\end{equation}
+
+然后我们有:
+\begin{align}
+    \nabla\times(A_k\uvec e_k)&=\nabla\times(A_kg_k \frac{\uvec e_k}{g_k})=\nabla(g_kA_k)\times\frac{\uvec e_k}{g_k}\\
+    &=\uvec e_i\frac{g_i}{g}\epsilon_{ijk}\pa{}{\mu_j}(g_kA_k)
+\end{align}
+
+于是
+\begin{align}
+    \nabla\times\vec A&=\uvec e_i\frac{g_i}{g}\epsilon_{ijk}\pa{}{\mu_j}(g_kA_k)\\
+    &=\frac1g\begin{vmatrix}
+        g_1\uvec e_1 & g_2\uvec e_2 & g_3\uvec e_3\\
+        \pa{}{\mu_1} & \pa{}{\mu_2} & \pa{}{\mu_3}\\
+        A_1 & A_2 & A_3
+    \end{vmatrix}
+\end{align}
+\begin{definition}[Laplace算符]
+    \begin{equation}
+        \nabla^2 f=\nabla\cdot(\nabla f)
+    \end{equation}
+    \begin{equation}
+        \nabla^2 \vec A=\nabla(\nabla\cdot\vec A)-\nabla\times(\nabla\times\vec A)
+    \end{equation}
+\end{definition}
+\begin{theorem}[标量场的Laplace算符]
+    \begin{equation}
+        \nabla^2 f=\frac1g\sum_i\pa{}{\mu_i}(\frac{g_jg_k}{g_i}\pa{f}{\mu_i})
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    根据梯度公式
+    \begin{equation}
+        \nabla f=\sum_i \frac1{g_i}\pa{f}{\mu_i}\uvec e_i
+    \end{equation}
+    代入散度公式得到
+    \begin{equation}
+        \nabla^2 f=\nabla\cdot(\nabla f)=\frac1g\sum_i\pa{}{\mu_i}(g_jg_k\frac1{g_i}\pa{f}{\mu_i})
+    \end{equation}
+\end{proof}
+\begin{theorem}
+    \begin{equation}
+        \nabla r=\uvec r
+    \end{equation}
+    \begin{equation}
+        \nabla\vec r=\tensor{I}
+    \end{equation}
+\end{theorem}
+\begin{theorem}
+    若$n\neq -1$
+    \begin{equation}
+        \nabla \nabla (r^n)=n r^{n-2}((n-2)\uvec r\uvec r+\tensor I)
+    \end{equation}
+    对于$n=-1$
+    \begin{equation}
+        \nabla\nabla r^{-1}=-\nabla\frac{\uvec r}{r^2}=-\frac{4\pi}{3}\delta(\vec r)\tensor I+\frac{1}{r^3}(3\uvec r\uvec r-\tensor I)
+    \end{equation}
+\end{theorem}
+取$\mathrm{Tr}$我们可以得到:
+\begin{theorem}
+    若$n\neq -1$
+    \begin{equation}
+        \nabla^2(r^n)=n(n+1)r^{n-2}
+    \end{equation}
+    对于$n=-1$
+    \begin{equation}
+        \nabla^2 r^{-1}=-4\pi\delta(\vec r)
+    \end{equation}
+\end{theorem}
+
+\begin{theorem}
+    \begin{align}
+        \vec a\vec b\cdot\nabla f
+        &=\frac12(\vec a\vec b+\vec b\vec a)\cdot\nabla f+\frac12(\vec a\vec b-\vec b\vec a)\cdot\nabla f\\
+        &=\frac12(\vec a\vec b+\vec b\vec a)\cdot\nabla f+\frac12\nabla f\times(\vec a\times\vec b)
+    \end{align}
+\end{theorem}
+
+最后补充一个小trick:
+\begin{theorem}
+    \begin{equation}
+        \nabla'=-\nabla
+    \end{equation}
+\end{theorem}
+
+\subsection{Gauss定理、Stokes定理以及其应用}
+\begin{theorem}
+    \begin{equation}
+        \int\nabla\cdot(\vec A\vec B)\mathrm d\tau=\oint\mathrm d\vec S\cdot\vec A\vec B
+    \end{equation}
+\end{theorem}
+\begin{theorem}
+    \begin{equation}
+        \int\nabla f\mathrm d\tau=\oint f\mathrm d\vec S
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    考虑任意常矢量$\vec C$, 
+    \begin{equation}
+        \int (\nabla f)\cdot\vec C\mathrm d\tau=\int \nabla\cdot(f\vec C)\mathrm d\tau=\oint f\vec C\cdot\mathrm d\vec S
+    \end{equation}
+    由于$\vec C$任意, 故
+    \begin{equation}
+        \int\nabla f\mathrm d\tau=\oint f\mathrm d\vec S
+    \end{equation}
+\end{proof}
+\begin{theorem}
+    \begin{equation}
+        \int \nabla\times\vec A\mathrm d\tau=\oint\mathrm d\vec S\times\vec A
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    考虑任意常矢量$\vec C$, 
+    \begin{equation}
+        \vec C\cdot\int\nabla\times\vec A\mathrm d\tau=\int \nabla\cdot(\vec A\times\vec C)\mathrm d\tau=\oint (\vec A\times\vec C)\cdot\mathrm d\vec S=\oint(\mathrm d\vec S\times \vec A)\cdot\vec C
+    \end{equation}
+    由于$\vec C$任意, 故
+    \begin{equation}
+        \int \nabla\times\vec A\mathrm d\tau=\oint\mathrm d\vec S\times\vec A
+    \end{equation}
+\end{proof}
+\begin{theorem}
+    \begin{equation}
+        \int\mathrm d\vec S\times\nabla f=\oint f\mathrm d\vec r
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    考虑任意常矢量$\vec C$, 
+    \begin{equation}
+        \int(\mathrm d\vec S\times\nabla f)\cdot\vec C=\int(\nabla f\times\vec C)\cdot\mathrm d\vec S=\int\nabla\times(f\vec C)\cdot\mathrm d\vec S=\oint f\vec C\cdot\mathrm d\vec r
+    \end{equation}
+    由于$\vec C$任意, 故
+    \begin{equation}
+        \int\mathrm d\vec S\times\nabla f=\oint f\mathrm d\vec r
+    \end{equation}
+\end{proof}
+\begin{theorem}\label{thm1a}
+    \begin{equation}
+        \oint\vec v\times\mathrm d\vec r=\int((\nabla\cdot\vec v)\tensor I-\nabla\vec v)\cdot\mathrm d\vec S
+    \end{equation}
+\end{theorem}
+\begin{proof}
+    考虑任意常矢量$\vec C$, 
+    \begin{align}
+        \oint\vec C\cdot(\vec v\times\mathrm d\vec r)=\oint\mathrm d\vec r(\vec C\times\vec v)&=\int(\nabla\times(\vec C\times\vec v))\cdot\mathrm d\vec S\\
+        &=\int(\vec C(\nabla\cdot\vec v)-(\vec C\cdot\nabla)\vec v)\cdot\mathrm d\vec S\\
+        &=\vec C\cdot(\int((\nabla\cdot\vec v)\tensor I-\nabla\vec v)\cdot\mathrm d\vec S)
+    \end{align}
+    由于$\vec C$任意, 故
+    \begin{equation}
+        \oint\vec v\times\mathrm d\vec r=\int((\nabla\cdot\vec v)\tensor I-\nabla\vec v)\cdot\mathrm d\vec S
+    \end{equation}
+\end{proof}
+根据定理\ref{thm1a}我们有推论
+\begin{theorem}[面积元]
+    \begin{equation}
+        \frac12\oint\vec r\times\mathrm d\vec r=\int\mathrm d\vec S=\vec S
+    \end{equation}
+\end{theorem}
+
+\subsection{Helmholtz定理}
+\begin{theorem}[Helmholtz定理]
+    对于矢量场$\vec X$, 可以分解为无旋部分和无散部分的叠加:
+    \begin{equation}
+        \vec X=-\nabla\phi+\nabla\times\vec A
+    \end{equation}
+    其中, 
+    \begin{align}
+        \phi(\vec r)&=\frac1{4\pi}(\int\mathrm d\tau'\frac{\nabla'\cdot\vec X'}{|\vec r-\vec r'|}-\oint\mathrm d\vec S'\cdot\frac{\vec X'}{|\vec r-\vec r'|})\\
+        \vec A(\vec r)&=\frac1{4\pi}(\int\mathrm d\tau'\frac{\nabla'\times\vec X'}{|\vec r-\vec r'|}-\oint\mathrm d\vec S'\times\frac{\vec X'}{|\vec r-\vec r'|})\\
+        \vec X'=\vec X(\vec r')
+    \end{align}
+\end{theorem}
+\begin{proof}
+    \begin{align}
+        \vec X&=\int\vec X'\delta(\vec r-\vec r')\mathrm d\tau'=-\frac{\nabla^2}{4\pi}\int\frac{\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'\\
+        &=-\frac{\nabla}{4\pi}\int\nabla\cdot\frac{\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'+\frac{\nabla\times}{4\pi}\int\nabla\times\frac{\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'\\
+        &=-\frac{\nabla}{4\pi}\int\frac{\nabla'\cdot\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'+\frac{\nabla}{4\pi}\int\nabla\cdot(\frac{\vec X'}{|\vec r-\vec r'|})\mathrm d\tau'\\
+        &~~~~+\frac{\nabla\times}{4\pi}\int\frac{\nabla'\times\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'-\frac{\nabla\times}{4\pi}\int\nabla\times(\frac{\vec X'}{|\vec r-\vec r'|})\mathrm d\tau'\\
+        &=-\frac{\nabla}{4\pi}\left(\int\frac{\nabla'\cdot\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'+\int\mathrm d\vec S'\cdot\frac{\vec X'}{|\vec r-\vec r'|}\right)\\
+        &~~~~+\frac{\nabla\times}{4\pi}\left(\int\frac{\nabla'\times\vec X'}{|\vec r-\vec r'|}\mathrm d\tau'-\int\mathrm d\vec S'\times\frac{\vec X'}{|\vec r-\vec r'|}\right)
+    \end{align}
+    于是我们证明了Helmholtz定理, 并且
+    \begin{align}
+        \phi(\vec r)&=\frac1{4\pi}(\int\mathrm d\tau'\frac{\nabla'\cdot\vec X'}{|\vec r-\vec r'|}-\oint\mathrm d\vec S'\cdot\frac{\vec X'}{|\vec r-\vec r'|})\\
+        \vec A(\vec r)&=\frac1{4\pi}(\int\mathrm d\tau'\frac{\nabla'\times\vec X'}{|\vec r-\vec r'|}-\oint\mathrm d\vec S'\times\frac{\vec X'}{|\vec r-\vec r'|})
+    \end{align}
+\end{proof}
+
+\section{Maxwell方程组}
+从本节开始我们约定$\vec R=\vec r-\vec r'$.
+\subsection{静电场}
+实验表明电荷受力:
+\begin{equation}
+    \vec F=q\vec E
+\end{equation}
+\begin{equation}
+    \vec E=\sum_i \frac1{4\pi\epsilon_0}\frac{q_i}{R^2}\uvec R
+\end{equation}
+
+连续化有:
+\begin{equation}
+    \vec E=\int\frac1{4\pi\epsilon_0}\frac{\rho}{R^2}\uvec R\mathrm d\tau
+\end{equation}
+
+于是我们有:
+\begin{theorem}[$\vec E$的散度旋度]
+    \begin{align}
+        &\nabla\cdot\vec E=\frac{\rho}{\epsilon_0}\\
+        &\nabla\times\vec E=0
+    \end{align}
+\end{theorem}
+\begin{proof}
+    \begin{align}
+        \nabla\cdot\vec E&=\int\frac1{4\pi\epsilon_0}\rho'\nabla\cdot\frac{\uvec R}{R^2}\mathrm d\tau'\\
+        &=\int\frac1{4\pi\epsilon_0}\rho'\cdot4\pi\delta(\vec R)\mathrm d\tau'\\
+        &=\frac\rho{\epsilon_0}
+    \end{align}
+    \begin{align}
+        \nabla\times\vec E&=\int\frac1{4\pi\epsilon_0}\rho'\nabla\times\frac{\uvec R}{R^2}\mathrm d\tau'\\
+        &=\int\frac1{4\pi\epsilon_0}\rho'\nabla\times(-\nabla\frac1{|\vec R|})\mathrm d\tau'\\
+        &=0
+    \end{align}
+\end{proof}
+于是我们可以定义电势$\phi$:
+\begin{definition}[电势]
+    \begin{equation}
+        \vec E=-\nabla\phi
+    \end{equation}
+    \begin{equation}
+        \phi=\frac1{4\pi\epsilon_0}\int\frac{\rho'}{R}\mathrm d\tau'
+    \end{equation}
+\end{definition}
+
+\subsection{电多极展开}
+对于某电势分布直接写出电势, 并利用$(1+x)^{-\frac12}=1-\frac12x+\frac38x^2+\cdots$:
+\begin{align}
+    \phi&=\frac1{4\pi\epsilon_0}\int\frac{\rho'}{|\vec r-\vec r'|}\mathrm d\tau'\\
+    &=\frac1{4\pi\epsilon_0}\frac1r\int\rho'\mathrm d\tau'\frac1{\sqrt{(\uvec r-\vec r'/r)^2}}\\
+    &=\frac1{4\pi\epsilon_0}\frac1r\int\rho'\mathrm d\tau'(1+\frac{\uvec r}{r}\vec r'+\frac32\frac{\uvec r}{r}\cdot(\vec r'\vec r')\frac{\uvec r}{r}-\frac12r'^2(\frac{\uvec r}{r})^2+\cdots)\\
+    &=\frac1{4\pi\epsilon_0}\frac1r(Q+\frac{\uvec r}{r}\cdot\vec p+\frac12\frac{\uvec r}{r}\cdot\tensor Q\cdot\frac{\uvec r}{r}+\cdots)
+\end{align}
+其中, \begin{align}
+    &Q=\int\rho'\mathrm d\tau'\\
+    &\vec p=\int\rho'\mathrm d\tau' \vec r'\\
+    &\tensor Q=\int\rho'\mathrm d\tau'(3\vec r'\vec r'-r'^2\tensor I)
+\end{align}
+$\vec p$即电偶极子,$\tensor Q$即电四极子.
+
+电偶极子$\vec p$的电势为:
+\begin{equation}
+    \phi=\frac1{4\pi\epsilon_0}\frac{\vec p\cdot\uvec r}{r^2}
+\end{equation}
+
+电场为:
+\begin{equation}
+    \vec E=-\frac{\vec p}{3\epsilon_0}\delta^3(\vec r)+\frac1{4\pi\epsilon_0}\frac{3(\vec p\cdot\uvec r)\uvec r-\vec p}{r^3}
+\end{equation}
+
+\subsection{静磁场}
+实验表明导线受力:
+\begin{equation}
+    \mathrm d\vec F=I\mathrm d\vec r\times\vec B=\vec j\times\vec B\mathrm d\tau
+\end{equation}
+\begin{equation}
+    \vec B=\frac{\mu_0}{4\pi}\int\frac{I\mathrm d\vec r'\times\uvec R}{R^2}
+\end{equation}
+
+连续化有:
+\begin{equation}
+    \vec B=\frac{\mu_0}{4\pi}\int\frac{\vec j'\times\uvec R}{R^2}\mathrm d\tau'
+\end{equation}
+
+于是我们有:
+\begin{theorem}[$\vec B$的散度旋度]
+    \begin{align}
+        &\nabla\cdot\vec B=0\\
+        &\nabla\times\vec B=\mu_0\vec j
+    \end{align}
+\end{theorem}
+\begin{proof}
+    \begin{align}
+        \nabla\cdot\vec B&=\frac{\mu_0}{4\pi}\int\nabla\cdot(\vec j'\times\frac{\vec R}{R^2})\mathrm d\tau'\\
+        &=\frac{\mu_0}{4\pi}\int(\frac{\uvec R}{R^2}\cdot(\nabla\times\vec j')-\vec j'\cdot(\nabla\times\frac{\uvec R}{R^2}))\mathrm d\tau'\\
+        &=0
+    \end{align}
+    \begin{align}
+        \nabla\times\vec B&=\frac{\mu_0}{4\pi}\int\nabla\times(\vec j'\times\frac{\uvec R}{R^2})\mathrm d\tau'\\
+        &=\frac{\mu_0}{4\pi}\int\left(j'(\nabla\cdot\frac{\uvec R}{R^2})-(j'\cdot\nabla)\frac{\uvec R}{R^2}\right)\mathrm d\tau'\\
+        &=\mu_0\vec j+\frac{\mu_0}{4\pi}\int(j'\cdot\nabla')\frac{\uvec R}{R^2}\mathrm d\tau'
+    \end{align}
+    静磁学问题中, 电流保持稳态:$\nabla\cdot\vec j=0$, 因此
+    \begin{align}
+        \nabla\times\vec B&=\mu_0\vec j+\frac{\mu_0}{4\pi}\int\nabla'\cdot(\vec j'\frac{\uvec R}{R^2})\mathrm d\tau'\\
+        &=\mu_0\vec j+\frac{\mu_0}{4\pi}\oint\mathrm d\vec S'\cdot\frac{\vec j'}{R^2}\uvec R\\
+        &=\mu_0\vec j
+    \end{align}
+\end{proof}
+于是我们可以定义磁矢势$\vec A$:
+\begin{definition}[磁矢势]
+    \begin{equation}
+        \vec B=\nabla\times\vec A
+    \end{equation}
+    \begin{equation}
+        \vec A=\frac{\mu_0}{4\pi}\int\frac{\vec j'}{R}\mathrm d\tau'
+    \end{equation}
+\end{definition}
+
+\subsection{磁多极子展开}
+类似电势，对于某电流分布直接写出磁矢势, 并利用$(1+x)^{-\frac12}=1-\frac12x+\frac38x^2+\cdots$:
+\begin{align}
+    \vec A=\frac{\mu_0}{4\pi}\frac{I}{r}\oint\mathrm d\vec r'(1+\frac{\uvec r}{r}\vec r'+\frac32\frac{\uvec r}{r}\cdot(\vec r'\vec r')\frac{\uvec r}{r}-\frac12r'^2(\frac{\uvec r}{r})^2+\cdots)
+\end{align}
+
+对于闭合回路, $\int\mathrm d\vec r'=0$, 因此没有磁单极子. \\
+
+然后考虑第二项, 即磁偶极子项:
+\begin{align}
+    \frac{\uvec r}{r}\cdot\oint I\vec r'\mathrm dr'&=\frac I2\frac{\uvec r}{r}\cdot\int\left((\vec r'\mathrm d\vec r'-\mathrm d\vec r'\vec r')+(\vec r'\mathrm d\vec r'+\mathrm d\vec r'\vec r')\right)\\
+    &=\frac I2\oint\left(\frac{\uvec r}{r}\times(\mathrm d\vec r'\times\vec r')+\frac{\uvec r}{r}\cdot\mathrm d(\vec r'\vec r')\right)\\
+    &=-\frac{\uvec r}{r}\times\frac I2\oint \vec r'\times\mathrm d\vec r'\\
+    &=\vec m\times\frac{\uvec r}{r}
+\end{align}
+其中, $\vec m$为磁偶极子.
+\begin{definition}[磁偶极子]
+    \begin{equation}
+        \vec m = \frac{1}{2}\oint I\vec r'\times\mathrm d\vec r'=I\int\mathrm d\vec S=I\vec S
+    \end{equation}
+\end{definition}
+
+磁偶极子的磁矢势$\vec A$为
+\begin{equation}
+    \vec A=\frac{\mu_0}{4\pi}\frac{\vec m\times\uvec r}{r^2}
+\end{equation}
+
+磁场$\vec B$为:
+\begin{equation}
+    \vec B=\frac23\mu_0\vec m\delta^3(\vec r)+\frac{\mu_0}{4\pi}\frac{3(\vec m\cdot\uvec r)\uvec r-\vec m}{r^3}
+\end{equation}
+
+\subsection{电磁场}
+根据电磁感应定律与自洽性要求, 我们有
+\begin{theorem}[Maxwell方程组]
+    \begin{align}
+        \begin{cases}
+            \nabla\cdot\vec E&=\frac{\rho}{\epsilon_0}\\
+            \nabla\times\vec E&=-\pa{\vec B}{t}\\
+            \nabla\cdot\vec B&=0\\
+            \nabla\times\vec B&=\mu_0\vec J+\mu_0\epsilon_0\pa{\vec E}{t}
+        \end{cases}
+    \end{align}
+\end{theorem}
+\subsection{电势与矢势}
+\begin{theorem}[电势与矢势]
+    \begin{align}
+        \begin{cases}
+            \vec E&=-\nabla\phi-\pa{\vec A}{t}\\        
+            \vec B&=\nabla\times\vec A
+        \end{cases}
+    \end{align}
+\end{theorem}
+\begin{proof}
+    利用Helmholtz定理有:
+    \begin{equation}
+        \vec B=\nabla\times\textcolor{blue}{\int\frac1{4\pi}\frac{\nabla'\times\vec B'}{|\vec r-\vec r'|}\mathrm d\tau'}
+    \end{equation}
+    \begin{align}
+        \vec E&=-\frac{\nabla}{4\pi}\int\frac{\nabla'\cdot\vec E'}{|\vec r-\vec r'|}\mathrm d\tau'+\frac{\nabla\times}{4\pi}\int\frac{\nabla'\times\vec E'}{|\vec r-\vec r'|}\mathrm d\tau'\\
+        &=-\nabla\int\frac{1}{4\pi\epsilon_0}\frac{\rho'}{|\vec r-\vec r'|}\mathrm d\tau'-\frac{\nabla\times}{4\pi}\int\frac{\partial\vec B'/\partial t}{|\vec r-\vec r'|}\mathrm d\tau'\\
+        &=-\nabla\textcolor{red}{\int\frac{1}{4\pi\epsilon_0}\frac{\rho'}{|\vec r-\vec r'|}\mathrm d\tau'}-\pa{}{t}\textcolor{blue}{\int\frac{1}{4\pi}\frac{\nabla'\times\vec B'}{|\vec r - \vec r'|}\mathrm d\tau'}
+    \end{align}
+
+    于是我们令
+    \begin{align}
+        \phi &= \int\frac{1}{4\pi\epsilon_0}\frac{\rho'}{|\vec r-\vec r'|}\mathrm d\tau'\\
+        \vec A &= \int\frac{1}{4\pi}\frac{\nabla'\times\vec B'}{|\vec r - \vec r'|}\mathrm d\tau'
+    \end{align}
+    就有
+    \begin{align}
+        \begin{cases}
+            \vec E&=-\nabla\phi-\pa{\vec A}{t}\\        
+            \vec B&=\nabla\times\vec A
+        \end{cases}
+    \end{align}
+\end{proof}
+进一步地, 我们还可以得到:
+\begin{align}
+    &\vec B=\nabla\times(\frac{\mu_0}{4\pi}\int\frac{\vec j'}{|\vec r-\vec r'|}\mathrm d\tau'+\frac1{4\pi c^2}\pa{}{t}\int\frac{\vec E'}{|\vec r-\vec r'|}\mathrm d\tau')\\
+    &\vec E=-\nabla\frac{1}{4\pi\epsilon_0}\int\frac{\rho'}{|\vec r-\vec r'|}\mathrm d\tau'-\pa{}{t}\frac{1}{4\pi}\int\frac{\nabla'\times\vec B'}{|\vec r - \vec r'|}\mathrm d\tau'
+\end{align}
+
+做准静态近似, 认为$\vec B$的第二项$\approx0$, 就可以根据已知$\rho, \vec j$分布求得$\vec E, \vec B$:
+\begin{align}
+    &\vec B\approx\nabla\times\frac{\mu_0}{4\pi}\int\frac{\vec j'}{|\vec r-\vec r'|}\mathrm d\tau'\\
+    &\vec E\approx-\nabla\frac{1}{4\pi\epsilon_0}\int\frac{\rho'}{|\vec r-\vec r'|}\mathrm d\tau'-\pa{}{t}\frac{1}{4\pi}\int\frac{\nabla'\times\vec B'}{|\vec r - \vec r'|}\mathrm d\tau'
+\end{align}
+
+进一步地, 我们将$\phi, \vec A$代入Maxwell方程组, 可以得到:
+\begin{theorem}[$\phi,\vec A$的动力学方程]
+    \begin{align}
+        \begin{cases}
+            &-\nabla^2\phi-\pa{}{t}(\nabla\cdot\vec A)=\frac\rho{\epsilon_0}\\
+            &\frac1{c^2}\frac{\partial^2\vec A}{\partial t^2}-\nabla^2\vec A+\nabla(\nabla\cdot\vec A+\frac1{c^2}\pa\phi t)=\mu_0\vec j
+        \end{cases}
+    \end{align}
+\end{theorem}
+定义规范变换
+\begin{definition}[规范变换]
+    \begin{align}
+        \vec A'=\vec A+\nabla\Lambda\\
+        \phi'=\phi-\pa{\Lambda}{t}
+    \end{align}
+\end{definition}
+不难验证它不改变$\vec E, \vec B$, 因此我们发现, $\phi, \vec A$的选择存在\textbf{规范自由度}.
+
+常见规范有两种:
+
+Coulomb gauge:
+\begin{equation}
+    \nabla\cdot\vec A=0
+\end{equation}
+
+Lorenz gauge:
+\begin{equation}
+    \nabla\cdot\vec A+\frac1{c^2}\pa{\phi}{t}=0
+\end{equation}
+
+我们使用Lorenz gauge, 则$\phi, \vec A$的动力学方程为:
+\begin{theorem}[$\phi,\vec A$的动力学方程(Lorenz gauge)]
+    \begin{align}
+        \begin{cases}
+            &\frac1{c^2}\frac{\partial^2\phi}{\partial t^2}-\nabla^2\phi=\frac\rho{\epsilon_0}\\
+            &\frac1{c^2}\frac{\partial^2\vec A}{\partial t^2}-\nabla^2\vec A=\mu_0\vec j
+        \end{cases}
+    \end{align}
+\end{theorem}
+我们可以用Green函数求解:
+\begin{theorem}[$\phi,\vec A$的解(Lorenz gauge)]
+    \begin{equation}
+        \phi(x,t)=\frac1{4\pi\epsilon_0}\int\frac{\rho(x',t-\frac{R}{c})}{R}d\tau'
+    \end{equation}
+    \begin{equation}
+        \vec A(x,t)=\frac{\mu_0}{4\pi}\int\frac{\vec j(x',t-\frac{R}{c})}{R}d\tau'
+    \end{equation}
+\end{theorem}
+\subsection{与物质互相作用}
+\begin{theorem}[Lorentz力]
+    对于带电$q$, 运动速度为$\vec v$的粒子, 其受力为:
+    \begin{equation}
+        \vec F=q(\vec E+\vec v\times\vec B)
+    \end{equation}
+    这个力的形式对于经典理论和狭义相对论都是相同的.
+\end{theorem}
+
+然后根据Lorrentz力, 我们可以写出带电粒子的拉格朗日量
+\begin{theorem}[经典情况]
+    \begin{equation}
+        L=\frac12 mv^2-q\phi+q\vec v\cdot\vec A
+    \end{equation}
+\end{theorem}
+\begin{theorem}[狭义相对论]
+    \begin{equation}
+        L=-mc^2\sqrt{1-\frac{v^2}{c^2}}-q\phi+q\vec v\cdot\vec A
+    \end{equation}
+\end{theorem}
+
+\section{连续介质近似}
+对于微观电磁场, 我们仍然有Maxwell方程, 其中$\vec e, \vec b$为微观电磁场, $\eta, \vec j$为微观电荷电流
+\begin{align}
+    \begin{cases}
+        &\nabla\cdot\vec e=\frac{\eta}{\epsilon_0}\\
+        &\nabla\times\vec e=-\pa{\vec b}{t}\\
+        &\nabla\cdot\vec b=0\\
+        &\nabla\times\vec b=\mu_0\vec\vartheta+\mu_0\epsilon_0\pa{\vec e}{t}
+    \end{cases}
+\end{align}
+\subsection{宏观观测}
+\begin{definition}[宏观观测]
+    本质上相当于我们选取一个核函数$f(\vec r)$来卷积微观量进行宏观近似观测, 即:
+    \begin{equation}
+        \langle Q\rangle\equiv \int f(\vec r')Q(\vec r-\vec r')\mathrm d\tau'
+    \end{equation}
+
+    核函数选择要求: 非零区域微观足够大宏观足够小.
+\end{definition}
+
+卷积具有两个性质:
+\begin{enumerate}
+    \item 分配律
+    \item 平移同变性
+\end{enumerate}
+
+这和我们对观测的定义非常吻合
+
+\subsection{宏观Maxwell方程组}
+用核函数平均化:
+\begin{align}
+    \begin{cases}
+        \vec E&\equiv\langle e\rangle\\
+        \vec B&\equiv\langle b\rangle
+    \end{cases}
+\end{align}
+我们可以直接得到宏观Maxwell方程组中的两个方程:
+\begin{align}
+    &\nabla\times\vec E=-\pa{\vec B}{t}\\
+    &\nabla\cdot\vec B=0
+\end{align}
+
+然后考虑$\eta$的宏观化: 我们将$\eta$按照分子一个个计, 然后分别考虑分子内部电荷分布, $\vecr_n$为分子的位置, $\vecr_j$为分子内某电荷相对分子质心的位移(在这里我们直接使用$\delta$函数做完全经典的电荷分布假设, 可以证明在量子力学的框架下, 最终结论也是成立的)
+\begin{align}
+    \aver{\eta}&=\aver{\sum_n\sum_{j\in n}\left[q_j\delta(\vecr-\vecr_n-\vecr_j)\right]}\\
+    &=\aver{\sum_n\sum_{j\in n}\left[q_j\delta(\vecr-\vecr_n)-q_j\vecr_j\cdot\nabla\delta(\vecr-\vecr_n)\right]}\\
+    &=\aver{\sum_nq_n\delta(\vecr-\vecr_n)}-\nabla\cdot\aver{\sum_n \vecp_n\delta(\vecr-\vecr_n)}
+\end{align}
+
+于是定义宏观电荷密度:
+\begin{equation}
+    \rho_f=\aver{\sum_nq_n\delta(\vecr-\vecr_n)}
+\end{equation}
+宏观极化强度
+\begin{equation}
+    \vec P=\aver{\sum_n \vecp_n\delta(\vecr-\vecr_n)}
+\end{equation}
+以及宏观束缚电荷
+\begin{equation}
+    \rho_b=-\nabla\cdot\vec P
+\end{equation}
+
+定义宏观电位移矢量
+\begin{equation}
+    \vec D=\epsilon_0\vec E+\vec P
+\end{equation}
+
+于是可以得到第三个Maxwell方程
+\begin{equation}
+    \nabla\cdot\vec D=\rho_f
+\end{equation}
+
+最后我们考虑电流的宏观近似: 我们将微观电流看作分子内电荷的运动, 也用$\delta$函数来近似描述, $\vec v_n$表示分子质心的运动速度, $\vec v_j$表示分子内某电荷相对分子质心的运动速度, 因此分子内某电荷的总运动速度$\vec v=\vec v_n+\vec v_j$, 简记$\delta_{rn}\equiv\delta(\vecr-\vecr_n)$, 然后保留最低阶近似:
+
+\begin{align}
+    \aver{\vec\vartheta_n}&=\aver{\sum_jq_j(\vec v_n+\vec v_{nj})(\delta(\vecr-\vecr_n)-\vecr_{nj}\cdot\nabla\delta+\frac12\vecr_{nj}\vecr_{nj}:\nabla\nabla\delta)}\\
+    &=\aver{q_n\vecv_n\delta}+\aver{\pa{\vecp_n}{t}\delta}-\nabla\cdot\aver{\vecp_n\vecv_n\delta}\notag\\
+    &\quad+\frac16\aver{\vecv_n\tensor Q_n:\nabla\nabla\delta}-\aver{\sum_jq_j\vecv_{nj}\vecr_{nj}\cdot\nabla\delta}
+\end{align}
+
+在外提$\pa{}{t}$时，注意到$\vecr_n$是含时的, 因此$\pa{}{t}$同时也会作用到$\delta(\vecr-\vecr_n)$上, 于是我们需要减去$\partial_t\delta=-\vecv_n\cdot\nabla\delta$
+\begin{align}
+    \aver{\vec\vartheta_n}&=\aver{q_n\vecv_n\delta}+\pa{}t\aver{\vecp_n\delta}+\nabla\cdot\aver{(\vecv_n\vecp_n-\vecp_n\vecv_n)\delta}\notag\\
+    &\quad+\frac16\aver{\vecv_n\tensor Q_n:\nabla\nabla\delta}-\aver{\sum_jq_j\vecv_{nj}\vecr_{nj}\cdot\nabla\delta}\\
+    &=\aver{q_n\vecv_n\delta}+\pa{\vec P}t+\nabla\times\aver{\vecp_n\times\vecv_n\delta}\notag\\
+    &\quad+\frac16\aver{\vecv_n\tensor Q_n:\nabla\nabla\delta}-\aver{\sum_jq_j\vecv_{nj}\vecr_{nj}\cdot\nabla\delta}\\
+    &=\aver{q_n\vecv_n\delta}+\pa{\vec P}t+\nabla\times\aver{\vecp_n\times\vecv_n\delta}+\frac16\aver{\vecv_n\tensor Q_n:\nabla\nabla\delta}\notag\\
+    &\quad-\frac12\aver{\sum_jq_j(\vecv_{nj}\vecr_{nj}-\vecr_{nj}\vecv_{nj})\cdot\nabla\delta}-\frac12\aver{\sum_jq_j(\vecv_{nj}\vecr_{nj}+\vecr_{nj}\vecv_{nj})\cdot\nabla\delta}\\
+    &=\aver{q_n\vecv_n\delta}+\pa{\vec P}t+\nabla\times\aver{\vecp_n\times\vecv_n\delta}+\frac16\aver{\vecv_n\tensor Q_n:\nabla\nabla\delta}\notag\\
+    &\quad+\nabla\times\aver{\vec m_n\delta}-\frac16\aver{\pa{\tensor Q_n}t\cdot\nabla\delta}
+\end{align}
+其中, 
+\begin{equation}
+    \vec m_n=\frac12\sum_{j\in n} q_j\vec r_j\times\vec v_j
+\end{equation}
+
+再次小心地将$\pa{}t$提出来，添加$\partial_t\delta$, 有
+\begin{align}
+    \aver{\vec\vartheta_n}&=\aver{q_n\vecv_n\delta}+\pa{\vec P}t+\nabla\times\aver{\vec m_n\delta+\vecp_n\times\vecv_n\delta}-\frac16\pa{}t\nabla\cdot\aver{\tensor Q_n\delta}\notag\\
+    &\quad+\frac16\nabla\nabla:\aver{(\tensor Q_n\vecv_n-\vecv_n\tensor Q_n)\delta}
+\end{align}
+
+分析可知，前两项项为一阶量, 第3、4项为二阶量, 而最后项为三阶量, 故最后项可以直接舍去.
+
+我们研究$\pa{}t\nabla\cdot\aver{\tensor Q_n\delta(\vecr-\vecr_n)}$这一项, 并假设测试核函数$f(\vec r')$各向同性.
+
+对于各向同性的测试函数, 有
+\begin{equation}
+    \nabla f(\vec r)=\vec rg(\vec r)
+\end{equation}
+
+故
+\begin{align}
+    \nabla\cdot\aver{\sum_n\tensor Q_n\delta(\vecr-\vecr_n)}&=\nabla\cdot\sum_n\int f(\vec r')\tensor Q_n\delta(\vec r-\vecr_n-\vecr')\d\tau'\\
+    &=\nabla\cdot\sum_nf(\vecr-\vecr_n)\tensor Q_n\\
+    &=\nabla f(\vecr-\vecr_n)\cdot\sum_n\tensor Q_n\\
+    &=g(\vecr-\vecr_n)\sum_n(\vecr-\vecr_n)\cdot\tensor Q_n
+\end{align}
+
+对于大部分存在对称性的体系, 一定存在对$\vec r-\vecr_n'=-(\vecr-\vecr_n)$项的求和, 并且我们认为$\tensor Q_n$应当是一致的, 因此总体可以相互抵消使得
+\begin{equation}
+    \nabla\cdot\aver{\sum_n\tensor Q_n\delta(\vecr-\vecr_n)}=0
+\end{equation}
+
+综上,
+\begin{equation}
+    \aver{\vec\vartheta}=\aver{\sum_nq_n\vec v_n\delta(\vecr-\vecr_n)}+\pa{\vec P}{t}+\nabla\times\aver{\sum_n(\vec m_n+\vecp_n\times\vecv_n)\delta(\vecr-\vecr_n)}
+\end{equation}
+
+定义宏观磁化强度
+\begin{equation}
+    \vec M=\aver{\sum_n(\vec m_n+\vecp_n\times\vecv_n)\delta(\vecr-\vecr_n)}
+\end{equation}
+以及宏观束缚电流
+\begin{equation}
+    \vec J_b=\pa{\vec p}t+\nabla\times\vec M
+\end{equation}
+
+\kaishu 讨论: 可以发现这里宏观磁化强度的定义比讲义上多了项$\vecp_n\times\vecv_n$, 如何理解这个? 这项的物理意义就在于一个运动的电偶极子会在正负电荷的两端产生一对反向的电流, 因而产生磁矩, 磁矩大小恰好就是$\vecp_n\times\vecv_n$. 再者, 从更高的观点来看, 电磁偶极子构成偶极子张量后在洛伦兹变换下本来就存在和电磁场张量一样的变换关系, 这里我们推导结果体现的正是电磁偶极子洛伦兹变换的最低阶近似. \songti
+
+定义宏观磁场
+\begin{equation}
+    \vec H=\frac1{\mu_0}\vec B-\vec M
+\end{equation}
+
+于是得到最后一条宏观Maxwell方程
+\begin{equation}
+    \nabla\times\vec H=\vec J_f+\pa{\vec D}{t}
+\end{equation}
+
+最终我们得到宏观Maxwell方程
+\begin{theorem}[宏观Maxwell方程]
+    \begin{align}
+        \begin{cases}
+            &\nabla\cdot\vec D=\rho_f\\
+            &\nabla\times\vec E=-\pa{\vec B}{t}\\
+            &\nabla\cdot\vec B=0\\
+            &\nabla\times\vec H=\vec J_f+\pa{\vec D}{t}
+        \end{cases}
+    \end{align}
+\end{theorem}
+
+这个方程并不完整, 我们需要补充$\vec P, \vec M$与$\vec E, \vec B$的依赖关系, 即本构关系, 才能求解这个方程组. 具体的本构关系可以通过统计物理理论或者实验观测得到.
+
+\subsection{本构关系}
+我们可以一般化本构关系为:
+\begin{align}
+    \begin{bmatrix}
+        \vec P\\
+        \vec M
+    \end{bmatrix}
+    =\tensor{\chi}*\begin{bmatrix}
+        \vec E\\
+        \vec B
+    \end{bmatrix}
+\end{align}
+
+\end{document}
