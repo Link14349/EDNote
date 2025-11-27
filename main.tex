@@ -1,0 +1,32 @@
+%!TEX program = xelatex
+\documentclass[cn,hazy,blue,14pt,normal]{elegantnote}
+\title{电动力学笔记}
+
+\author{郑元昊}
+\institute{复旦大学物理系}
+\date{\zhtoday}
+
+\input{packages.tex}
+
+\begin{document}
+\maketitle
+
+\newpage
+
+\setcounter{tocdepth}{3}
+\tableofcontents
+
+\newpage
+\input{ch1-2.tex}
+
+\newpage
+\nocite{*}
+\printbibliography[heading=bibintoc, title=\ebibname]
+
+% 致谢
+\newpage
+\section*{致谢}
+\addcontentsline{toc}{section}{致谢}
+感谢钱禺琛在多项式理论上给我的帮助以及指导!(这部分内容我很多都是参考的他的笔记)
+
+\end{document}

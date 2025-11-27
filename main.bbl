@@ -1,0 +1,47 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{polynomial}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=df6129149b6c4bb452a0ad60a183d8f8}{%
+           family={钱禺琛},
+           familyi={钱\bibinitperiod}}}%
+      }
+      \strng{namehash}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{fullhash}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{fullhashraw}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{bibnamehash}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{authorbibnamehash}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{authornamehash}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{authorfullhash}{df6129149b6c4bb452a0ad60a183d8f8}
+      \strng{authorfullhashraw}{df6129149b6c4bb452a0ad60a183d8f8}
+      \field{sortinit}{钱}
+      \field{sortinithash}{34529577372c5c245914abaf21997d3e}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{量子力学笔记}
+      \field{title}{{正交多项式的一般理论}}
+      \field{year}{2025}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
